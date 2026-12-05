@@ -1,11 +1,13 @@
 ////////////////reading/ outputting////////////////////////
-#ifndef ONLINE_JUDGE		
+#define fastio                      ios::sync_with_stdio(false); cin.tie(nullptr)
+
+#ifndef ONLINE_JUDGE		//inside main
 	freopen("read.in", "r", stdin);
 	freopen("read.out", "w", stdout);
 #endif			
 
 ////////////////balanced substring checker/////////////////
-bool regularBraces(string s){
+bool regularBraces(string &s){
 	int imbalance=0;
 	for(int a=0;a<s.size();a++){
 		if(s[a]=='(')imbalance++;
@@ -17,21 +19,67 @@ bool regularBraces(string s){
 	return !imbalance;
 }
 
+///////////////////prefix operation/////////////////////////////
+// 0=sum, 1=min, 2=max, 3=xor //
+vector<int>fPre(vector<int>&vct,int t=0){		
+	int n=vct.size();
+	vector<int>pre(n);
+	pre[0]=vct[0];
+	for(int a=1;a<n;a++){
+		if(t==0){
+			pre[a]+=vct[a]+pre[a-1];
+		}
+		else if(t==1){
+			pre[a]=min(vct[a],pre[a-1]);
+		}
+		else if(t==2){
+			pre[a]=max(vct[a],pre[a-1]);
+		}
+		else{
+			pre[a]=vct[a]^pre[a-1];
+		}
+	}	
+	return pre;
+}
+
+///////////////////suffix operation/////////////////////////////
+// 0=sum, 1=min, 2=max, 3=xor //
+vector<int>fSuf(vector<int>&vct,int t=0){		
+	int n=vct.size();
+	vector<int>suf(n);
+	suf[n-1]=vct[n-1];
+	for(int a=n-2;a>=0;a--){
+		if(t==0){
+			suf[a]+=vct[a]+suf[a+1];
+		}
+		else if(t==1){
+			suf[a]=min(vct[a],suf[a+1]);
+		}
+		else if(t==2){
+			suf[a]=max(vct[a],suf[a+1]);
+		}
+		else{
+			suf[a]=vct[a]^suf[a+1];
+		}
+	}	
+	return suf;
+}
+
 /////////////unique sequence maker(1110011 becomes 101)//////////////
-string makeUnique(string s){
+string makeUnique(string &s){
 	string res=s;
 	res.resize(unique(all(res))-res.begin());	
 	return res;
 }
-vint makeUnique(vint v){
-	vint vct(all(v));
+vector<int> makeUnique(vector<int>&v){
+	vector<int> vct(all(v));
 	vct.resize(unique(all(vct))-vct.begin());
 	return vct;
 }
 
 /////////////square root method, for primes//////////////////////
-bool isPrime(ll n){ //O root(n) complexity
-	for(ll a=2;a*a<=n;a++){
+bool isPrime(long long n){ //O root(n) complexity
+	for(long long a=2;a*a<=n;a++){
 		if(n%a==0){
 			return 0;
 		}
@@ -41,14 +89,14 @@ bool isPrime(ll n){ //O root(n) complexity
 
 //////////////////matrix multiplication//////////////////////
 #define N 50
-void mat_mul(ll mat[N][N],ll mat2[N][N],ll r1,ll c1,ll c2){
-	ll md = 1e9+7;
-	ll mul[N][N];
+void mat_mul(long long mat[N][N],long long mat2[N][N],long long r1,long long c1,long long c2){
+	long long md = 1e9+7;
+	long long mul[N][N];
 	for(int a=0;a<r1;a++){//fixing row
 		for(int c=0;c<c2;c++){//iterating thru all cols of that row
-			ll tmp=0;
+			long long tmp=0;
 			for(int r=0;r<c1;r++){//iterating thru rows another matrix's col
-				ll res=(mat2[r][c]*mat[a][r])%md;
+				long long res=(mat2[r][c]*mat[a][r])%md;
 				tmp=(tmp+res)%md;
 			}
 			mul[a][c]=tmp;
@@ -62,10 +110,13 @@ void mat_mul(ll mat[N][N],ll mat2[N][N],ll r1,ll c1,ll c2){
 }
 
 //////////////////////////sieve/////////////////////////////
+
+//complexity: O{n(log(logn))}, must be called b4 the "tc line"!
+
 const int sz=1e6;
 vector<bool>composite(sz,0);
 vector<int>prm;
-void sieve(){ //complexity: O{n(log(logn))}, must be called b4 the "tc line"!
+void sieve(){
 	composite[0]=1,composite[1]=1;
 	for(int a=2;a*a<sz;a++){
 		if(!composite[a]){
@@ -80,21 +131,21 @@ void sieve(){ //complexity: O{n(log(logn))}, must be called b4 the "tc line"!
 }
 
 /////////////Precise mod///////////////////
-int mod(ll b,ll m){
+int mod(long long b,long long m){
 	return ((b%m)+m)%m;
 }
 
-////////////////////Binary_exponentiation/////////////////////
-vector<int> big_pow2(ll base,ll mod,ll sz=1e5+5){		
+////////////////////Binary exponentiation/////////////////////
+vector<int> big_pow2(long long base,long long mod,long long sz=1e5+5){		
 	//please precompute it by writing above tc line!
-	vint vals(sz,0);
+	vector<int> vals(sz,0);
 	vals[0]=1;
 	for(int i=1;i<sz;i++) 
 		vals[i] = (vals[i-1]*base) % mod;	
 	return vals;
 }
-ll bigPow(ll base,ll power,ll mod){
-	ll mul=1;
+long long bigPow(long long base,long long power,long long mod){
+	long long mul=1;
 	while(power>0){                            
 		if((power&1))mul=(mul*base)%mod;
 		base=(base*base)%mod;
@@ -109,30 +160,30 @@ ll bigPow(ll base,ll power,ll mod){
 */
 
 ////////modular_arithmatics/////////
-ll modMul(vector<ll>values,ll mod){
-	ll n=values.size(),x1=values[0]%mod;
+long long modMul(vector<long long>values,long long mod){
+	long long n=values.size(),x1=values[0]%mod;
 	for(int a=1;a<n;a++){
 		x1=(x1*(values[a]%mod))%mod;
 	}
 	return x1;
 }
-ll modSum(vector<ll>values,ll mod){
-	ll n=values.size(),x1=values[0]%mod;
+long long modSum(vector<long long>values,long long mod){
+	long long n=values.size(),x1=values[0]%mod;
 	for(int a=1;a<n;a++){
 		x1=(x1+(values[a]%mod))%mod;
 	}
 	return x1;
 }
-ll modMin(vector<ll>values,ll mod){
-	ll n=values.size(),x1=values[0]%mod;
+long long modMin(vector<long long>values,long long mod){
+	long long n=values.size(),x1=values[0]%mod;
 	for(int a=1;a<n;a++){
 		x1=(x1-(values[a]%mod)+mod)%mod;
 	}
 	return x1;
 }
-ll modDiv(int a,int b,ll mod){
-	ll mul=1;
-	ll base=b,power=mod-2;
+long long modDiv(int a,int b,long long mod){
+	long long mul=1;
+	long long base=b,power=mod-2;
 	while(power>0){                            
 		if((power&1))mul=(mul*base)%mod;
 		base=(base*base)%mod;
@@ -155,7 +206,7 @@ int fct(int n,int md){
 
 ///////////check all subarrays////////////
 for(int a=1;a<n;a++){
-	vint tmp;
+	vector<int> tmp;
 	for(int l=0,b=0;b+(a-1)<n;b++){
 		if(b<a-1)tmp.push_back(vct[b]);
 		else{
@@ -171,7 +222,7 @@ for(int a=1;a<n;a++){
 	}
 }
 //////////////////DFS/////////////////////////////
-void dfs(int src,vector<vint>&adj,vint &vis){    
+void dfs(int src,vector<vector<int>>&adj,vector<int> &vis){    
     vis[src]=1;    
     for(int a=0;a<adj[src].size();a++){
         if(vis[adj[src][a]]==0){
@@ -183,7 +234,7 @@ void dfs(int src,vector<vint>&adj,vint &vis){
 
 //////////////////BFS/////////////////////////////
 queue<int>q;
-vint dist(n+1,1e9);
+vector<int> dist(n+1,1e9);
 int s=1; //src
 dist[s]=0;
 q.push(s);
@@ -196,13 +247,13 @@ while(q.size()){
 		}
 	}
 }
-int tg=4; //destination
+int tg=4; //destination e.g. 4
 int res=dist[tg];
 
 
 ////////////////////DSU///////////////////////////
 int n;
-vint par(n+1),sz(n+1,1);
+vector<int> par(n+1),sz(n+1,1);
 int find(int u){
 	while(par[u]!=u)u=par[u];
 	return par[u];
@@ -230,8 +281,9 @@ void qsrt(int l,int r,vector<int>& ara){
 }
 
 /////////////////merge_sort//////////////////////
+//sort n' merge =srtnmrg
 vector<int>tmp(1000),ara;
-void srtnmrg(int l,int r,int mid){//sort n' merge =srtnmrg
+void srtnmrg(int l,int r,int mid){
     int i=l;
     int a=l,b=mid+1;
     while(1){
@@ -272,11 +324,11 @@ ara[i][j] = ara[j][n−1−i]
 
 
 ////////////////2d_prefix_sum/////////////////////////////////////////////
-v2d vct(n,vint(n,0));		
+vector<vector<int>> vct(n,vector<int>(n,0));		
 
 //prefix_sum_table
-fr(a,0,n){	
-	fr(b,0,n){		
+for(int a=0;a<n;a++){	
+	for(b=0;b<n;b++){		
 		if(b-1>=0)vct[a][b]+=vct[a][b-1];
 		if(a-1>=0)vct[a][b]+=vct[a-1][b];
 		if(b-1>=0&&a-1>=0)vct[a][b]-=vct[a-1][b-1];//avoid overadding
@@ -284,7 +336,7 @@ fr(a,0,n){
 }
 
 //showing_results_based_on_queries
-fr(a,0,q){
+for(int a=0;a<q;a++){
 	int xa,xb,ya,yb;cin>>ya>>xa>>yb>>xb;
 	xa--,xb--,ya--,yb--;	//typically they give 1 based coordinates
 	int res=vct[yb][xb];
@@ -294,19 +346,29 @@ fr(a,0,q){
 	cout<<res<<'\n';
 }
 
-//doin all moves possible, for container size of 5
-int x=vct.size();
-fr(a,0,x){
-	fr(b,0,x){				
-		fr(c,0,x){						
-			fr(d,0,x){				
-				fr(e,0,x){
-					set<int>st{a,b,c,d,e};
-				}
-			}
-		}	
+///////////////////////bruteforce/////////////////////////////
+//keep it global
+vector<int>v;
+
+//i=curr depth, d=max depth, n=loop range (1-n)///
+
+void brut(int curr,int dpth,int rng){	
+	if(curr==dpth) {
+		//operations and output inside basecase//
+
+		return;
+	}
+	for(int j=1;j<=rng;j++) {
+		v[curr]=j;
+		brut(curr+1,dpth,rng);
 	}
 }
+/*
+	INSIDE main()-->
+	int d=...., n=....;
+	v.resize(d);
+	brut(0,d,n);
+*/
 
 ///////////////////////custom_hash/////////////////////////////
 //faster than map, safer than unordered_map
@@ -322,3 +384,57 @@ struct custom_hash{
 };
 
 // example: unordered_map<long long, int, custom_hash> mp;
+
+
+///////////////////////knapsack/////////////////////////////
+vint val(n+1,0),wgh(n+1,0);
+fr(a,1,n+1)cin>>wgh[a]>>val[a];
+v2d dp(n+1,vint(w+1,0));
+fr(a,1,n+1){
+	fr(b,1,w+1){
+		int res;
+		if(wgh[a]<=b){
+			res=max(dp[a-1][b],dp[a-1][b-wgh[a]]+val[a]);
+		}
+		else{
+			res=dp[a-1][b];
+		}
+		dp[a][b]=res;
+	}
+}
+cout<<dp[n][w]<<'\n';
+
+///////////////////////lcs/////////////////////////////
+string s,t;cin>>s>>t;
+int n=s.size(),m=t.size();
+s="0"+s,t="0"+t;
+v2d dp(n+1,vint(m+1,0));
+fr(a,1,n+1){
+	fr(b,1,m+1){
+		if(s[a]==t[b])dp[a][b]=1+dp[a-1][b-1];
+		else dp[a][b]=max(dp[a-1][b],dp[a][b-1]);
+	}
+}
+string res;
+int x=n,y=m;
+while(x>0&&y>0){			
+	if(s[x]==t[y])res.pb(s[x]),x--,y--;
+	else if(dp[x-1][y]>=dp[x][y-1])x--;
+	else y--;
+}
+reverse(all(res));
+cout<<res<<'\n';
+
+
+///////////////coin_combination//////////////////////
+int n,x;cin>>n>>x;
+int md=1e9+7;
+vin(vct,n);
+vint dp(x+1,0);
+dp[0]=1;
+fr(i,1,x+1){
+	fr(j,0,n){
+		if(vct[j]<=i)dp[i]=(dp[i]+dp[i-vct[j]])%md;
+	}
+}
+cout<<dp[x]<<'\n';
