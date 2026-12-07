@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-#ifndef ONLINE_JUDGE
+#ifdef SAADERMACHINE
 	struct LimitedStreambuf : streambuf{
 		streambuf* orig;
 		size_t limit,count;
@@ -19,45 +19,48 @@ using namespace std;
 #endif
 
 #define int                         long long
-#define fastio                      ios::sync_with_stdio(false); cin.tie(nullptr)
-
-typedef pair<int,int>               pint;
 typedef long long                   ll;    typedef unsigned long long          ull;
 typedef double                      db;    typedef long double                 ld;
 typedef uint32_t                    u32;   typedef vector<long long>           vll;
 typedef vector<int>                 vint;  typedef vector<unsigned long long>  vull;
 typedef vector<double>              vdb;   typedef vector<long double>         vld;
-typedef vector<vector<int>>         v2d;   typedef vector<pair<int,int>>       vpr;
-
+typedef vector<pair<int,int>>       vpr;   typedef pair<int,int>               pint;
+#define fastio                      ios::sync_with_stdio(false); cin.tie(nullptr)
 #define pb                          push_back
-#define vin(_v,_n)                  vint _v(_n);for(auto &_a:_v)cin>>_a;
-#define vinr(_v,_l,_r)              for(int _a=_l;_a<=(int)_r;_a++)cin>>_v[_a];
-#define vout(_v)                    for(int _a=0;_a<(int)_v.size();_a++)cout<<_v[_a]<<' ';cout<<'\n';
-#define voutr(_v,_l,_r)             for(int _a=_l;_a<=(int)_r;_a++)cout<<_v[_a]<<' ';cout<<'\n';
-#define fr(_a,aval,_n)              for(int _a=aval;_a<(int)_n;_a++)
-#define frv(_a,aval,endval)         for(int _a=aval;_a>=(int)endval;_a--)
+#define mat                         vector<vector<int>>
+#define mat2(type)                  vector<vector<type>>
+#define vec(type)                   vector<type>
+#define vin(name,n)                 vector<int>name(n);for(auto &a:name)cin>>a;
+#define vin2(type,name,n)           vector<type>name(n);for(auto &a:name)cin>>a;
+#define vinr(v,type,l,r,n)          vector<type>v(n);for(int a=l;a<=(int)r;a++)cin>>v[a];
+#define vout(v)                     for(auto a:v)cout<<a<<' ';cout<<'\n';
+#define voutr(v,l,r)                for(int a=l;a<=(int)r;a++)cout<<v[a]<<' ';cout<<'\n';
+#define fr(a,aval,n)                for(int a=aval;a<(int)n;a++)
+#define fr2(a,aval,n,inc)           for(int a=aval;a<(int)n;a+=inc)
+#define frv(a,aval,endval)          for(int a=aval;a>=(int)endval;a--)
+#define frv2(a,aval,endval,inc)     for(int a=aval;a>=(int)endval;a-=inc)
 #define all(v)                      v.begin(),v.end()
 #define rng(v,l,r)                  v.begin()+(int)l,v.begin()+(int)(r+1)
 
 int32_t main(){
-	#ifdef ONLINE_JUDGE
+	#ifndef SAADERMACHINE
 		fastio;
 	#endif
-	#ifndef ONLINE_JUDGE
+	#ifdef SAADERMACHINE
 		freopen("read.in", "r", stdin);freopen("read.out", "w", stdout);
 		static LimitedStreambuf limiter(cout.rdbuf(),4*1024*1024);cout.rdbuf(&limiter);
-	#endif
-	// int tcc;tcc=1;
-	int tcc;cin>>tcc;
+	#endif	
+	int tcc=1;
+	cin>>tcc;
 	for(int ttt=1;ttt<=tcc;ttt++){
-		#ifndef ONLINE_JUDGE
+		#ifdef SAADERMACHINE
 			cout<<"Testcase : "<<ttt<<'\n';
 		#endif
-		//---------------------------------------------------------------------------------------//				
-		
+		//---------------------------------------------------------------------------------------//	
+
 		//---------------------------------------------------------------------------------------//
-		#ifndef ONLINE_JUDGE
-		//---------------------------------------------------------------------------------------//						
+		#ifdef SAADERMACHINE
+		//---------------------------------------------------------------------------------------//														
 		//---------------------------------------------------------------------------------------//
 		cout<<'\n';
 		#endif
