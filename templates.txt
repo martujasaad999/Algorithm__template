@@ -132,6 +132,7 @@ void sieve(){
 
 /////////////Precise mod///////////////////
 int mod(long long b,long long m){
+	m=abs(m);
 	return ((b%m)+m)%m;
 }
 
