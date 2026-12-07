@@ -205,22 +205,14 @@ int fct(int n,int md){
 }
 
 ///////////check all subarrays////////////
-for(int a=1;a<n;a++){
-	vector<int> tmp;
-	for(int l=0,b=0;b+(a-1)<n;b++){
-		if(b<a-1)tmp.push_back(vct[b]);
-		else{
-			if(b-l+1==a){
-				int dn=0;
-				
-				//checker stuffs here
-
-				tmp.erase(vct.begin()+l);l++;
-			}
-			else tmp.push_back(vct[b]);
-		}
+for(int i=0;i<n;i++){
+	for(int j=i;j<n;j++){
+		
+		// Subarray from index i to j
+		
 	}
 }
+
 //////////////////DFS/////////////////////////////
 void dfs(int src,vector<vector<int>>&adj,vector<int> &vis){    
     vis[src]=1;    
@@ -437,4 +429,4 @@ fr(i,1,x+1){
 		if(vct[j]<=i)dp[i]=(dp[i]+dp[i-vct[j]])%md;
 	}
 }
-cout<<dp[x]<<'\n';
+cout<<dp[x]<<'\n';/
