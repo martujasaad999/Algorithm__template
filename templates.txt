@@ -130,8 +130,24 @@ void sieve(){
 	}
 }
 
+////////////////////number of divisors///////////////////////
+int totDiv(int v){
+	int res=1;	
+	for(int a=2;a*a<=v;a++){			
+		if(v%a==0){
+			int cnt=0;
+			while(v%a==0){
+				v/=a;cnt++;
+			}
+			res*=cnt+1;
+		}
+	}
+	if(v>1)res*=2;
+	return res;
+}
+
 /////////////Precise mod///////////////////
-int mod(long long b,long long m){
+long long mod(long long b,long long m){
 	m=abs(m);
 	return ((b%m)+m)%m;
 }
