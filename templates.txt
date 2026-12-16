@@ -130,12 +130,12 @@ void sieve(){
 	}
 }
 
-////////////////////number of divisors///////////////////////
-int totDiv(int v){
-	int res=1;	
-	for(int a=2;a*a<=v;a++){			
+////////////////////Number of divisors///////////////////////
+long long totalDiv(long long v){
+	long long res=1;	
+	for(long long a=2;a*a<=v;a++){			
 		if(v%a==0){
-			int cnt=0;
+			long long cnt=0;
 			while(v%a==0){
 				v/=a;cnt++;
 			}
@@ -221,15 +221,6 @@ int fct(int n,int md){
 	return res;
 }
 
-///////////check all subarrays////////////
-for(int i=0;i<n;i++){
-	for(int j=i;j<n;j++){
-		
-		// Subarray from index i to j
-		
-	}
-}
-
 //////////////////DFS/////////////////////////////
 void dfs(int src,vector<vector<int>>&adj,vector<int> &vis){    
     vis[src]=1;    
@@ -258,6 +249,35 @@ while(q.size()){
 }
 int tg=4; //destination e.g. 4
 int res=dist[tg];
+
+/////////////////////Dijekstra/////////////////////
+//n=number of vertices
+int n;cin>>n;
+vector<vpr>adj(n+1);
+//m=number of edges
+int m;cin>>m;
+fr(a,0,m){
+	// u=parent, v=child, w=weight
+	int u,v,w;cin>>u>>v>>w;
+	adj[u].pb({v,w});
+}
+priority_queue<pint,vector<pint>,greater<pint>>q;
+vint dist(n+1,1e9);
+int s=1; //s=source
+dist[s]=0;
+q.push({0,s});
+while(q.size()){
+	auto [w,u]=q.top();q.pop();
+	if(w>dist[u])continue;
+	for(auto [v,w]:adj[u]){
+		if(dist[v]>dist[u]+w){
+			dist[v]=dist[u]+w;
+			q.push({dist[v],v});
+		}
+	}
+}
+int t;cin>>t; //t=target
+int res=dist[t];		
 
 
 ////////////////////DSU///////////////////////////
@@ -353,6 +373,15 @@ for(int a=0;a<q;a++){
 	if(ya-1>=0)res-=vct[ya-1][xb];
 	if(xa-1>=0&&ya-1>=0)res+=vct[ya-1][xa-1];	//avoid overreducing
 	cout<<res<<'\n';
+}
+
+//////////////////check all subarrays/////////////////////////
+for(int i=0;i<n;i++){
+	for(int j=i;j<n;j++){
+		
+		// Subarray from index i to j
+		
+	}
 }
 
 ///////////////////////bruteforce/////////////////////////////
